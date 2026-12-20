@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduSaathi — Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #ffffff;
+    --ink: #1a1736;
+    --muted: #5e5b7d;
+    --line: #e3e0f2;
+    --tint: #f4f1ff;
+    --tint-2: #eef2ff;
+    --brand: #5b21b6;
+    --brand-2: #6d28d9;
+    --blue: #1d4ed8;
+    --deep: #2a1662;
+    --deep-2: #4c1d95;
+    --display: "Sora", "Trebuchet MS", sans-serif;
+    --body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e7e3f6;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 9.9pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  p { margin: 0 0 1.9mm; text-wrap: pretty; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin: 0 0 0.85mm; padding-left: 0.6mm; }
+  li::marker { color: var(--brand); font-weight: 700; }
+  strong { color: var(--ink); }
+  .page {
+    width: 210mm;
+    height: 296.4mm;
+    background: var(--ground);
+    padding: 14mm 16mm 14.5mm;
+    position: relative;
+    overflow: hidden;
+    break-after: page;
+    margin: 0 auto;
+  }
+  .page:last-child { break-after: auto; }
+  @media screen {
+    body { padding: 26px 0; }
+    .page { margin-bottom: 20px; box-shadow: 0 14px 44px rgba(26, 23, 54, 0.18); }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #ffffff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Running footer */
+  .foot {
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 6.6mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2.4mm;
+    border-top: 1px solid var(--line);
+    font-size: 7.6pt; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .foot .brand { color: var(--brand); font-family: var(--display); font-weight: 700; letter-spacing: 0; }
+  .foot .brand span { color: var(--muted); font-family: var(--body); font-weight: 500; margin-left: 2.5mm; }
+
+  /* Headings */
+  h2.sec {
+    display: flex; align-items: center; gap: 2.6mm;
+    font-family: var(--display); font-weight: 700; font-size: 15pt; letter-spacing: -0.02em;
+    margin: 0 0 2.8mm; color: var(--ink);
+  }
+  .sec-num {
+    font-family: var(--display); font-weight: 700; font-size: 9.5pt; color: var(--brand);
+    border: 1.4px solid var(--brand); border-radius: 1.6mm; padding: 0.8mm 1.8mm; line-height: 1;
+    flex: none;
+  }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 10.4pt; letter-spacing: -0.01em; margin: 3.3mm 0 1.2mm; }
+  h3:first-child, h3.first { margin-top: 0; }
+  .lead { font-size: 10.3pt; line-height: 1.5; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.4pt; line-height: 1.42; }
+
+  /* Abstract panel */
+  .abstract {
+    background: linear-gradient(135deg, #f6f3ff 0%, #f1f5ff 100%);
+    border-radius: 3mm;
+    padding: 4.2mm 5.4mm 4mm;
+    margin-bottom: 5mm;
+    position: relative;
+  }
+  .abstract h2 { font-family: var(--display); font-size: 10.5pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); margin: 0 0 1.6mm; }
+  .abstract p { margin: 0; font-size: 9.6pt; line-height: 1.52; color: #2a2650; }
+  .keywords { margin-top: 2.2mm; font-size: 8.8pt; color: var(--muted); }
+  .keywords strong { color: var(--brand); }
+
+  /* Two column text helpers */
+  .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; align-items: stretch; }
+
+  /* Tables */
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.4; margin: 0 0 2.6mm; }
+  table.tbl th {
+    background: var(--tint); color: var(--brand); font-weight: 700; text-align: left;
+    padding: 1.6mm 2.3mm; border-bottom: 1.4px solid #d8d2f2; font-size: 8.1pt; letter-spacing: 0.01em;
+  }
+  table.tbl td { padding: 1.5mm 2.3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.k { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.tbl code, code.inline {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 8pt; color: #3b2a78; background: #f3f0fb; padding: 0.2mm 1mm; border-radius: 0.8mm;
+  }
+
+  /* Callout strip */
+  .note {
+    background: var(--tint); border-radius: 2.4mm; padding: 3mm 4mm; font-size: 9pt; line-height: 1.5; color: #322a60;
+    display: flex; gap: 2.5mm; align-items: flex-start;
+  }
+  .note strong { color: var(--brand); }
+  .note .dot { flex: none; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--brand); margin-top: 1.6mm; }
+
+  /* ---------------- COVER ---------------- */
+  .cover { padding: 0; display: flex; flex-direction: column; background: #fff; }
+  .cover-band {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(520px 360px at 88% 8%, rgba(139, 92, 246, 0.55), transparent 62%),
+      radial-gradient(460px 320px at 4% 92%, rgba(37, 99, 235, 0.42), transparent 60%),
+      linear-gradient(152deg, #22104f 0%, var(--deep) 42%, var(--deep-2) 100%);
+    padding: 17mm 18mm 14mm;
+    height: 176mm;
+    display: flex; flex-direction: column;
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: center; }
+  .cover-brand { display: flex; align-items: center; gap: 2.6mm; font-family: var(--display); font-weight: 700; font-size: 11pt; letter-spacing: -0.01em; }
+  .cover-brand svg { width: 9.5mm; height: 9.5mm; }
+  .cover-tag { font-size: 8pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #d7cbff; border: 1px solid rgba(215, 203, 255, 0.45); padding: 1.2mm 3mm; border-radius: 10mm; }
+  .cover-mid { margin-top: auto; }
+  .sdg-chip { display: inline-flex; align-items: center; gap: 2mm; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24); color: #e9e2ff; font-size: 8.6pt; font-weight: 700; padding: 1.4mm 3.2mm; border-radius: 10mm; margin-bottom: 6mm; }
+  .sdg-chip i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #a78bfa; display: inline-block; }
+  .cover h1 { font-family: var(--display); font-weight: 800; font-size: 46pt; line-height: 0.98; letter-spacing: -0.035em; margin: 0 0 4mm; color: #ffffff; }
+  .cover-sub { font-family: var(--display); font-weight: 600; font-size: 15.5pt; letter-spacing: -0.015em; color: #e4dbff; margin-bottom: 3mm; }
+  .cover-tagline { font-size: 12pt; color: #c9bdf5; font-weight: 500; font-style: italic; margin-bottom: 9mm; }
+  .cover-stack { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .cover-stack span { font-size: 8.2pt; font-weight: 600; color: #f1ecff; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10mm; padding: 1.1mm 2.8mm; }
+  .cover-bottom { flex: 1; padding: 10mm 18mm 0; display: grid; grid-template-columns: 1fr 44mm; gap: 8mm; align-items: center; }
+  .proto-label { font-size: 8pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand); margin-bottom: 1.8mm; }
+  .proto-url { display: block; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9.8pt; line-height: 1.45; color: #2c1d6b; word-break: normal; overflow-wrap: anywhere; background: var(--tint); border: 1px solid #ddd6f5; border-radius: 2.4mm; padding: 2.8mm 3.4mm; }
+  .proto-note { font-size: 8.6pt; color: var(--muted); margin-top: 2.4mm; line-height: 1.5; }
+  .proto-note code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8pt; color: var(--brand); }
+  .qr { text-align: center; }
+  .qr img { width: 38mm; height: 38mm; border: 1px solid var(--line); border-radius: 2.4mm; padding: 1.4mm; background: #fff; }
+  .qr div { font-size: 8pt; font-weight: 600; color: var(--muted); margin-top: 1.4mm; }
+  .cover-meta { padding: 0 18mm 10mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+  .cover-meta .cm-name { font-family: var(--display); font-weight: 700; font-size: 10.5pt; letter-spacing: -0.01em; color: var(--ink); }
+  .cover-meta .cm-sub { font-size: 8.4pt; font-weight: 600; color: var(--muted); margin-top: 0.8mm; }
+  .cover-meta .cm-right { text-align: right; }
+
+  /* ---------------- Learning loop tiles ---------------- */
+  .loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .loop-step { background: #faf9ff; border: 1px solid var(--line); border-radius: 2.6mm; padding: 2.6mm 2.8mm 2.8mm; position: relative; }
+  .loop-step .n { width: 6mm; height: 6mm; border-radius: 50%; background: var(--brand); color: #fff; font-family: var(--display); font-weight: 700; font-size: 8.4pt; display: grid; place-items: center; margin-bottom: 2mm; }
+  .loop-step h4 { font-family: var(--display); font-size: 9.4pt; font-weight: 700; margin: 0 0 1mm; color: var(--ink); letter-spacing: -0.01em; }
+  .loop-step p { font-size: 8.3pt; line-height: 1.45; color: var(--muted); margin: 0; }
+
+  /* ---------------- Architecture diagram ---------------- */
+  .arch { margin: 2mm 0 3mm; display: flex; flex-direction: column; gap: 0; }
+  .tier { border: 1.2px solid var(--line); border-radius: 3mm; padding: 2.6mm 3.2mm 2.8mm; display: grid; grid-template-columns: 29mm 1fr; gap: 4mm; align-items: center; background: #fbfaff; }
+  .tier.app { background: var(--tint); border-color: #d9d0f5; }
+  .tier.data { background: #f2f6ff; border-color: #d3dffa; }
+  .tier-label { font-family: var(--display); font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); line-height: 1.4; }
+  .tier.app .tier-label { color: var(--brand); }
+  .tier.data .tier-label { color: var(--blue); }
+  .tier-label small { display: block; font-family: var(--body); font-weight: 600; font-size: 7.4pt; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 0.8mm; }
+  .tier-title { font-weight: 700; font-size: 9pt; color: var(--ink); margin-bottom: 1.8mm; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .chip-row span { font-size: 7.8pt; font-weight: 600; background: #fff; border: 1px solid var(--line); color: #3a3363; padding: 0.8mm 2.2mm; border-radius: 10mm; }
+  .tier.app .chip-row span { border-color: #d9d0f5; }
+  .tier.data .chip-row span { border-color: #d3dffa; }
+  .tier-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; }
+  .tier-box { background: #fff; border: 1px solid var(--line); border-radius: 2.2mm; padding: 2.2mm 2.6mm; }
+  .tier-box b { display: block; font-size: 8.4pt; font-family: var(--display); font-weight: 700; margin-bottom: 0.6mm; }
+  .tier-box span { display: block; font-size: 7.8pt; line-height: 1.42; color: var(--muted); }
+  .connector { display: flex; align-items: center; justify-content: center; gap: 2mm; padding: 1.3mm 0; font-size: 7.8pt; font-weight: 700; color: var(--muted); }
+  .connector i { width: 0.3mm; height: 5mm; background: #b9b0de; display: inline-block; }
+  .connector b { font-weight: 700; color: #4a4275; font-size: 7.8pt; }
+  .connector .arrow { color: var(--brand); font-size: 9pt; line-height: 1; }
+
+  /* ---------------- Figure / screenshot pages ---------------- */
+  .fig { margin: 0; break-inside: avoid; }
+  .fig img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 2.2mm; background: #fff; }
+  .fig figcaption { font-size: 7.9pt; line-height: 1.4; color: var(--muted); margin-top: 1.5mm; padding: 0 0.4mm; }
+  .fig figcaption b { color: var(--brand); font-weight: 700; margin-right: 1mm; }
+  .shot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .shot-col { display: flex; flex-direction: column; gap: 4.2mm; }
+  .shot-intro { display: flex; gap: 3mm; align-items: center; background: var(--tint); border-radius: 2.4mm; padding: 2.4mm 3.2mm; font-size: 8.8pt; color: #332b63; margin-bottom: 4mm; }
+  .shot-intro b { color: var(--brand); font-weight: 700; }
+  .shot-intro .live-url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8pt; color: #2c1d6b; word-break: break-all; }
+
+  /* ---------------- Stat tiles (results) ---------------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 1mm 0 3.2mm; }
+  .stat { background: #faf9ff; border: 1px solid var(--line); border-radius: 2.4mm; padding: 2.4mm 3mm; }
+  .stat .v { font-family: var(--display); font-weight: 800; font-size: 17pt; letter-spacing: -0.03em; color: var(--brand); line-height: 1.05; }
+  .stat .l { font-size: 8pt; font-weight: 600; color: var(--muted); margin-top: 1mm; line-height: 1.35; }
+
+  /* Reference list */
+  ol.refs { padding-left: 6mm; font-size: 8.6pt; line-height: 1.5; color: #3a3660; }
+  ol.refs li { margin-bottom: 1.2mm; }
+  .two-col-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .tight li { margin-bottom: 0.9mm; }
+  .tag-done { display: inline-block; font-size: 7.6pt; font-weight: 700; color: #127a52; background: #e5f8ef; border-radius: 10mm; padding: 0.6mm 2.2mm; white-space: nowrap; }
+  .tight-p { margin-bottom: 1.4mm; }
+  table.tbl.api code.inline { font-size: 7.7pt; padding: 0.15mm 0.8mm; }
+  table.tbl.api td { padding-top: 1.25mm; padding-bottom: 1.25mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 · COVER ============================ -->
+<section class="page cover">
+  <div class="cover-band">
+    <div class="cover-top">
+      <div class="cover-brand">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffffff" fill-opacity="0.14"/><path d="M32 14 54 24 32 34 10 24Z" fill="#ffffff"/><path d="M20 29v10c0 4 5 7 12 7s12-3 12-7V29l-12 5.5Z" fill="#c4b5fd"/></svg>
+        EduSaathi
+      </div>
+      <div class="cover-tag">Project Report · 2026</div>
+    </div>
+    <div class="cover-mid">
+      <div class="sdg-chip"><i></i> SDG 4 · Quality Education</div>
+      <h1>EduSaathi</h1>
+      <div class="cover-sub">AI-Powered Personalized Learning Platform</div>
+      <div class="cover-tagline">“Learn Smarter, Grow Faster.”</div>
+      <div class="cover-stack">
+        <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Tailwind CSS</span><span>Recharts</span><span>OpenAI-compatible API</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div>
+      <div class="proto-label">Live prototype</div>
+      <a class="proto-url" href="https://3000-sbx-b5f8633b535978deedeae928bc8747e0.sandbox.westus2-prod.sspark.ai/">https://3000-sbx-b5f8633b535978deedeae928bc8747e0.sandbox.westus2-prod.sspark.ai/</a>
+      <div class="proto-note">
+        Demo student: <code>demo@edusaathi.app</code> / <code>Demo@1234</code> &nbsp;·&nbsp; Demo admin: <code>admin@edusaathi.app</code> / <code>Admin@1234</code>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="prototype-qr.png" alt="QR code that opens the EduSaathi live prototype">
+      <div>Scan to open the prototype</div>
+    </div>
+  </div>
+  <div class="cover-meta">
+    <div>
+      <div class="cm-name">Yug Vinod Mhatre</div>
+      <div class="cm-sub">Second Year · Branch: AI &amp; DS</div>
+    </div>
+    <div class="cm-right">
+      <div class="cm-name">Smt. Indira Gandhi College of Engineering</div>
+      <div class="cm-sub">Project Report · December 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 2 · ABSTRACT + INTRODUCTION ============================ -->
+<section class="page">
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>EduSaathi is a full-stack, AI-powered personalized learning platform for students, built on the MERN stack (MongoDB, Express.js, React.js, Node.js) and aligned with United Nations Sustainable Development Goal 4 — Quality Education. It combines a multilingual AI tutor, an adaptive learning path, courses with notes, AI-based quizzes with instant explanations, progress analytics and an administrator dashboard. Students ask doubts in English, Hindi or Marathi, practise topic-wise quizzes and follow a weekly study plan built from their own data. The prototype ships with demo accounts, seeded content, 38 automated backend tests and a verified 21-page browser walkthrough.</p>
+    <div class="keywords"><strong>Keywords:</strong> personalized learning · MERN stack · AI tutor · multilingual education · learning analytics · SDG 4</div>
+  </div>
+
+  <h2 class="sec"><span class="sec-num">1</span> Introduction</h2>
+  <h3 class="first">1.1 Overview</h3>
+  <p class="lead">Quality education for all requires more than access to study material — it requires teaching that responds to each learner. EduSaathi is one workspace where a student asks a doubt, studies the related lesson, tests understanding with a quiz, and sees exactly which topics need more work. A rule-based personalization engine turns quiz accuracy, lesson completion and daily study goals into recommendations, a weekly timetable and progress charts.</p>
+  <p>Students get a dashboard, AI tutor, learning path, six courses, quizzes, analytics and profile settings; administrators manage courses, lessons, questions, students and performance. Express serves the REST API and the built React app, and an embedded MongoDB stores the data — so the prototype runs with one command and no database installation.</p>
+
+  <h3>1.2 Problem statement</h3>
+  <ul>
+    <li><strong>One-size-fits-all teaching.</strong> Instruction cannot adapt to each student's pace, language and weak areas, and students often do not know what to revise next.</li>
+    <li><strong>Fragmented learning tools.</strong> Doubt-solving, notes, practice and progress tracking live in separate places, so consistent study habits are harder to build.</li>
+    <li><strong>Language barriers.</strong> Quality explanations are scarce in Hindi and Marathi, although concepts are easier to grasp in a familiar language.</li>
+    <li><strong>Limited visibility for teachers.</strong> Teachers and administrators have little simple tooling to manage content and spot topics where students fall behind.</li>
+  </ul>
+
+  <h3>1.3 Objectives</h3>
+  <ol>
+    <li>Build a secure full-stack MERN learning platform with student and administrator roles.</li>
+    <li>Provide a trilingual AI tutor (English, Hindi, Marathi) that explains, hints, solves and summarises on request.</li>
+    <li>Personalize learning with weak-topic detection, recommendations and a weekly timetable.</li>
+    <li>Deliver courses with chapters, lessons, downloadable notes and per-lesson progress.</li>
+    <li>Implement quizzes with server-side grading, instant scores, explanations and recommendations.</li>
+    <li>Visualize progress through analytics and give admins tools for content and students.</li>
+  </ol>
+
+  <h3>1.4 Scope</h3>
+  <p class="tight-p"><strong>In scope:</strong> a student and administrator web app; six seeded courses (18 chapters, 41 lessons) and a 54-question bank; a trilingual tutor with 12 curated topics and an optional live AI model; progress analytics; responsive design; automated API tests and a browser verification script.</p>
+  <p><strong>Out of scope:</strong> payment, live video streaming, native mobile apps and real email delivery — lessons use labelled video placeholders and the forgot-password screen is an interface only.</p>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>02 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 3 · PROPOSED SYSTEM + SDG 4 ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">2</span> Proposed System and SDG 4 Alignment</h2>
+
+  <h3 class="first">2.1 How EduSaathi works</h3>
+  <p>EduSaathi closes the learning loop in four connected steps, and each step produces data that personalizes the next one.</p>
+  <div class="loop">
+    <div class="loop-step"><div class="n">1</div><h4>Ask the tutor</h4><p>Any academic doubt in English, Hindi or Marathi. The tutor explains, hints, shows steps, examples and practice questions.</p></div>
+    <div class="loop-step"><div class="n">2</div><h4>Learn the chapter</h4><p>Work through chapters and lessons, read or download the notes, and mark lessons complete.</p></div>
+    <div class="loop-step"><div class="n">3</div><h4>Practise a quiz</h4><p>Answer topic-wise or mixed MCQs; get an instant score, a review of every answer and advice for each miss.</p></div>
+    <div class="loop-step"><div class="n">4</div><h4>Track and adapt</h4><p>Analytics show strengths, weaknesses and improvement; the learning path rebuilds with weak topics and a weekly plan.</p></div>
+  </div>
+  <p>Each reply and each grade is produced by explicit, testable rules. A quiz attempt is graded on the server, topic accuracy is recomputed, and weak topics — accuracy below 60% — are placed first in recommendations. The weekly timetable splits the daily study goal into a <em>Learn</em> block and a <em>Revise</em> block. The tutor follows the same philosophy: an exercise such as “Solve 2x + 3 = 11” first returns a hint that helps the student think, and shows the full working only when asked to “show the steps”.</p>
+
+  <h3>2.2 Alignment with Sustainable Development Goal 4</h3>
+  <p class="tight-p">SDG 4 calls for inclusive and equitable quality education and lifelong learning for all. EduSaathi contributes to four of its targets:</p>
+  <table class="tbl">
+    <thead>
+      <tr><th style="width:19%">SDG 4 target</th><th style="width:37%">What the target asks for</th><th>How EduSaathi contributes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="k">Target 4.3</td><td>Equal access to affordable technical, vocational and higher education.</td><td>Free, browser-based access to six complete courses and practice quizzes on any device, with a mobile-responsive interface verified at phone width.</td></tr>
+      <tr><td class="k">Target 4.4</td><td>Skills needed for employment and digital literacy.</td><td>Courses in programming, data structures, databases and artificial intelligence, taught with notes, examples and assessment in the same tool.</td></tr>
+      <tr><td class="k">Target 4.5</td><td>Eliminate disparities, including language barriers.</td><td>A trilingual AI tutor (English, Hindi, Marathi) and a Hindi/Marathi interface option that follow the student's chosen language.</td></tr>
+      <tr><td class="k">Target 4.c</td><td>Support for educators with relevant tools and content.</td><td>An administrator dashboard to manage courses, lessons and the question bank and to monitor student progress and quiz averages.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 User roles</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:19%">Role</th><th>Capabilities in the prototype</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Student</td><td>Register and log in; dashboard; AI personal tutor; personalized learning path and weekly timetable; course enrollment, lesson notes and completion; quizzes and results review; progress analytics; profile and settings.</td></tr>
+      <tr><td class="k">Administrator</td><td>Platform overview and course-performance metrics; student table; create, edit and delete courses; add lessons to chapters; manage the question bank; monitor recent quiz attempts.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Both roles share JWT-based sessions, role-protected API routes and one responsive interface with a collapsible sidebar on mobile.</p>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>03 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 4 · ARCHITECTURE + STACK ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">3</span> System Architecture and Technology</h2>
+
+  <h3 class="first">3.1 Three-tier architecture</h3>
+  <p>EduSaathi follows a three-tier client–server architecture. The React single-page application calls the Express REST API with JSON and a JWT bearer token. The API owns all business logic — authentication, quiz grading, progress and personalization calculations, and the tutor service — and reaches the database through Mongoose models. With an OpenAI-compatible key configured, the tutor calls an external chat-completions endpoint; without one it answers from the built-in knowledge base, so the prototype runs fully offline.</p>
+
+  <div class="arch">
+    <div class="tier">
+      <div class="tier-label">Presentation layer<small>React 18 SPA · Vite 5 · Tailwind CSS 3 · Recharts 2</small></div>
+      <div>
+        <div class="tier-title">Single-page app — Vite in development, built into Express for production</div>
+        <div class="chip-row">
+          <span>Landing</span><span>Login / Register</span><span>Dashboard</span><span>AI Tutor</span><span>Learning Path</span><span>Courses</span><span>Course detail</span><span>Quiz</span><span>Analytics</span><span>Profile</span><span>Admin</span><span>Auth &amp; Toast contexts</span>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><i></i><b>HTTPS · REST over /api · JSON + JWT Bearer token</b><span class="arrow">↓</span><span class="arrow">↑</span></div>
+    <div class="tier app">
+      <div class="tier-label">Application layer<small>Node.js 22 · Express 4 · Mongoose 8</small></div>
+      <div class="tier-cols">
+        <div class="tier-box"><b>REST routes · 8 modules</b><span>auth · profile · dashboard · courses · quiz · learning-path · tutor · admin — 30 endpoints</span></div>
+        <div class="tier-box"><b>Middleware &amp; services</b><span>JWT auth, admin guard; tutorService, progressService, LLM client</span></div>
+        <div class="tier-box"><b>Data access</b><span>Seven Mongoose models with schema validation; seed script creates demo content</span></div>
+      </div>
+    </div>
+    <div class="connector"><i></i><b>Mongoose ODM — queries and validated writes</b><span class="arrow">↓</span></div>
+    <div class="tier data">
+      <div class="tier-label">Data &amp; AI layer<small>MongoDB · tutor knowledge base · optional LLM</small></div>
+      <div class="tier-cols">
+        <div class="tier-box"><b>MongoDB database</b><span>users · courses · questions · quizattempts · lessonprogress · activities · chatmessages</span></div>
+        <div class="tier-box"><b>Demo tutor knowledge base</b><span>12 topics × 3 languages: explanations, hints, steps, examples, summary, practice</span></div>
+        <div class="tier-box"><b>OpenAI-compatible API</b><span>Optional live model; 20 s timeout with automatic fallback to the demo tutor</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>3.2 Technology stack</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:21%">Layer</th><th style="width:36%">Technology</th><th>Purpose in the project</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Frontend</td><td>React.js 18, React Router 6, Vite 5</td><td>Component UI, protected routes, role-based admin access, fast production build.</td></tr>
+      <tr><td class="k">Styling &amp; charts</td><td>Tailwind CSS 3, Sora &amp; Plus Jakarta Sans, Recharts 2</td><td>Utility-first responsive design; weekly, quiz-trend, subject and course-performance charts.</td></tr>
+      <tr><td class="k">Backend</td><td>Node.js 22, Express.js 4</td><td>REST API with eight route modules and static hosting of the client build.</td></tr>
+      <tr><td class="k">Database</td><td>MongoDB, Mongoose 8</td><td>Document store for users, courses, questions, attempts, progress and chat; embedded fallback for the demo.</td></tr>
+      <tr><td class="k">Security</td><td>JSON Web Tokens, bcryptjs</td><td>Seven-day signed sessions, bcrypt password hashing, admin-only middleware, validated inputs.</td></tr>
+      <tr><td class="k">AI integration</td><td>OpenAI-compatible chat-completions API; built-in demo tutor</td><td>Live LLM answers when configured; otherwise a curated trilingual knowledge base labelled demo mode.</td></tr>
+      <tr><td class="k">Testing</td><td>node:test + Supertest, Playwright (Python) + headless Chrome</td><td>38 API tests on an isolated in-memory MongoDB; a 21-page browser walkthrough with screenshots.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>04 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 5 · DATA MODEL + API + MODULES ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">3</span> Data Design, API and Modules</h2>
+
+  <h3 class="first">3.3 Database collections</h3>
+  <table class="tbl">
+    <thead><tr><th style="width:20%">Collection</th><th style="width:28%">Purpose</th><th>Key fields</th></tr></thead>
+    <tbody>
+      <tr><td class="k">users</td><td>Accounts &amp; preferences</td><td>name, email, passwordHash, role, level, selectedSubjects, enrolledCourses, preferredLanguage, dailyGoalMinutes</td></tr>
+      <tr><td class="k">courses</td><td>Catalogue with chapters &amp; lessons</td><td>slug, title, description, category, level, hours, chapters[{ title, lessons[{ title, minutes, summary, notes }] }]</td></tr>
+      <tr><td class="k">questions</td><td>Quiz question bank</td><td>courseSlug, topic, question, options[4], answerIndex, explanation</td></tr>
+      <tr><td class="k">quizattempts</td><td>Graded submissions</td><td>user, courseSlug, topic, answers[], score, total, percent, createdAt</td></tr>
+      <tr><td class="k">lessonprogress</td><td>Completion &amp; study minutes</td><td>user, courseSlug, lessonId, minutes, completedAt</td></tr>
+      <tr><td class="k">activities</td><td>Recent-activity feed</td><td>user, type (lesson · quiz · tutor · enroll), text, minutes</td></tr>
+      <tr><td class="k">chatmessages</td><td>Tutor conversation history</td><td>user, role, content, topic, type, source (demo · llm), language</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 REST API overview</h3>
+  <p class="tight-p">Thirty endpoints in eight route modules under <code class="inline">/api</code>. All routes except registration, login, forgot-password and the health check need a valid JWT; <code class="inline">/admin</code> also requires the administrator role.</p>
+  <table class="tbl api">
+    <thead><tr><th style="width:16%">Module</th><th style="width:56%">Endpoints</th><th>Highlights</th></tr></thead>
+    <tbody>
+      <tr><td class="k">auth</td><td><code class="inline">POST /register</code> · <code class="inline">/login</code> · <code class="inline">/forgot-password</code> · <code class="inline">GET /me</code></td><td>Validation, hashing, JWT</td></tr>
+      <tr><td class="k">profile</td><td><code class="inline">PATCH /profile</code></td><td>Preferences</td></tr>
+      <tr><td class="k">dashboard</td><td><code class="inline">GET /dashboard</code></td><td>Stats, chart, recommendations</td></tr>
+      <tr><td class="k">courses</td><td><code class="inline">GET /courses</code> · <code class="inline">GET /:slug</code> · <code class="inline">POST /:slug/enroll</code> · <code class="inline">POST /:slug/lessons/:id/complete</code></td><td>Enroll, completion, progress</td></tr>
+      <tr><td class="k">quiz</td><td><code class="inline">GET /topics</code> · <code class="inline">/questions</code> · <code class="inline">/history</code> · <code class="inline">/report</code> · <code class="inline">POST /submit</code></td><td>Server grading, report</td></tr>
+      <tr><td class="k">learning path</td><td><code class="inline">GET /learning-path</code> · <code class="inline">POST /learning-path</code></td><td>Weak topics, timetable</td></tr>
+      <tr><td class="k">tutor</td><td><code class="inline">GET /messages</code> · <code class="inline">POST /chat</code> · <code class="inline">DELETE /messages</code></td><td>Trilingual chat, history</td></tr>
+      <tr><td class="k">admin</td><td>10 endpoints under <code class="inline">/admin</code></td><td>Students, courses, questions</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec" style="margin-top:3.2mm"><span class="sec-num">4</span> Modules and Features</h2>
+  <table class="tbl">
+    <thead><tr><th style="width:25%">Module</th><th>What the student or administrator can do</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1 · Auth &amp; Profile</td><td>Register, log in, session restore; profile, language, level, daily goal, subjects.</td></tr>
+      <tr><td class="k">2 · Student Dashboard</td><td>Stats, weekly chart, progress ring, daily goal, continue learning, recommendations.</td></tr>
+      <tr><td class="k">3 · AI Personal Tutor</td><td>Trilingual explanations, hints, steps, examples, summaries and practice questions.</td></tr>
+      <tr><td class="k">4 · Personalized Learning Path</td><td>Preferences, weak topics, recommendations, seven-day timetable with today marked.</td></tr>
+      <tr><td class="k">5 · Courses &amp; Study Materials</td><td>Six searchable courses; lesson notes, note download and completion tracking.</td></tr>
+      <tr><td class="k">6 · AI-Based Quiz &amp; Assessment</td><td>Topic or mixed quizzes, instant score, per-question explanations, recommendations.</td></tr>
+      <tr><td class="k">7 · Progress Analytics</td><td>Quiz trend, subject averages, weekly minutes, strengths, weaknesses, accuracy table.</td></tr>
+      <tr><td class="k">8 · Admin Dashboard</td><td>Overview, students, performance table; courses, lessons and quiz question management.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>05 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 6 · METHODOLOGY ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">5</span> Methodology and Implementation</h2>
+
+  <h3 class="first">5.1 Development approach</h3>
+  <p class="tight-p">The project was built incrementally, with a working and tested layer at every step:</p>
+  <ol class="tight">
+    <li><strong>Content and data design.</strong> Six courses (18 chapters, 41 lessons), 54 quiz questions and 12 tutor topics as seed data, with a demo student and admin.</li>
+    <li><strong>Backend first.</strong> Seven Mongoose models, JWT middleware and eight route modules, covered by 38 automated tests on an isolated MongoDB.</li>
+    <li><strong>Frontend application.</strong> A React SPA with ten feature pages on a shared app shell (sidebar, top bar, toasts, auth context).</li>
+    <li><strong>Verification.</strong> A Playwright script drove headless Chrome through every student and admin flow, capturing 21 screenshots and reporting console errors and overflow.</li>
+    <li><strong>Fixes from evidence.</strong> The walkthrough exposed and corrected real defects — an intent-priority bug, a wrong “today” in the timetable and overlapping admin chart labels.</li>
+  </ol>
+
+  <h3>5.2 AI tutor design</h3>
+  <p>The tutor has two modes behind one pipeline: with <code class="inline">OPENAI_API_KEY</code> it calls an OpenAI-compatible <code class="inline">/chat/completions</code> endpoint (configurable URL and model, 20 s timeout); otherwise — the default — it answers from a curated trilingual knowledge base. Every answer is labelled <strong>AI model</strong> or <strong>Demo tutor</strong>; a failed live call falls back with a notice.</p>
+  <ol class="tight">
+    <li><strong>Language.</strong> The message and the student's language (English, Hindi, Marathi) decide the reply language and suggestions.</li>
+    <li><strong>Intent.</strong> Keyword patterns classify greeting, hint, steps, example, summary, practice or explanation; “Show me an example” is an example request.</li>
+    <li><strong>Topic matching.</strong> Token overlap picks the best of 12 topics; follow-ups without a topic reuse the previous one, so “Give me a hint” continues the subject.</li>
+    <li><strong>Composition.</strong> Replies assemble explanation, hint, steps, example, summary or practice; a small solver handles <code class="inline">2x + 3 = 11</code> (hint first, steps on request).</li>
+  </ol>
+  <p class="small muted">Curated demo-tutor topics: machine learning · neural networks · photosynthesis · arrays · linked lists · sorting · database normalization · SQL joins · OOP · quadratic equations · derivatives · Newton's laws — each with explanation, hint, steps, example, summary and practice.</p>
+
+  <h3>5.3 Personalization and progress logic</h3>
+  <div class="two-col-list">
+    <ul class="tight">
+      <li><strong>Course progress</strong> = completed lessons ÷ total lessons; <strong>overall progress</strong> aggregates enrolled courses.</li>
+      <li><strong>Weak topics</strong> are quiz topics below 60% accuracy; <strong>strengths</strong> are topics at 80% or more.</li>
+    </ul>
+    <ul class="tight">
+      <li><strong>Recommendations</strong> prefer courses matching selected subjects and level, then library order.</li>
+      <li><strong>Timetable</strong> splits the daily goal: from 60 minutes, Learn (goal − 20 min) + Revise (20 min, weak topic); today is marked “Today”.</li>
+    </ul>
+  </div>
+
+  <h3>5.4 Security and data protection</h3>
+  <ul class="tight">
+    <li>Passwords are hashed with bcrypt; sessions use signed JWTs (7-day expiry) as a Bearer token; <code class="inline">/api/admin/*</code> returns 403 to non-admins.</li>
+    <li>Quiz questions omit <code class="inline">answerIndex</code> and explanation; grading is server-side and history is scoped to the student.</li>
+    <li>Server-side validation covers registration, profile, quiz submissions and admin forms; secrets stay in environment variables.</li>
+  </ul>
+
+  <p class="small muted" style="margin-top:1mm"><strong>Running it:</strong> <code class="inline">npm run setup</code> installs and builds; <code class="inline">npm start</code> serves Express on :3000 with embedded MongoDB and seeds demo data; <code class="inline">MONGODB_URI</code> switches to an external database.</p>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>06 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 7 · SCREENSHOTS I ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">6</span> Prototype Screenshots</h2>
+  <div class="shot-intro">
+    <b>Live prototype:</b>
+    <span class="live-url">https://3000-sbx-b5f8633b535978deedeae928bc8747e0.sandbox.westus2-prod.sspark.ai/</span>
+  </div>
+
+  <div class="shot-cols">
+    <div class="shot-col">
+      <figure class="fig">
+        <img src="../screenshots/01-landing.png" alt="EduSaathi landing page with the tagline Learn Smarter, Grow Faster and a dashboard preview">
+        <figcaption><b>Figure 1</b> Landing page — product pitch, the “Learn Smarter, Grow Faster” tagline, live feature preview and demo access.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../screenshots/05-dashboard.png" alt="Student dashboard with five statistics, a weekly learning bar chart, progress ring, daily goal, continue learning cards and recent activity">
+        <figcaption><b>Figure 2</b> Student dashboard — live stats, weekly study chart, overall progress ring, daily learning goal, continue-learning cards, recommendations and recent activity.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../screenshots/06-tutor.png" alt="AI tutor chat explaining machine learning in English, labelled as the demo tutor">
+        <figcaption><b>Figure 3</b> AI personal tutor — an explanation of machine learning with follow-up chips; the banner and reply badge state clearly that this is the built-in demo tutor.</figcaption>
+      </figure>
+    </div>
+
+    <div class="shot-col">
+      <figure class="fig">
+        <img src="../screenshots/08-tutor-hindi.png" alt="AI tutor answering a photosynthesis question in Hindi with Hindi follow-up chips">
+        <figcaption><b>Figure 4</b> The same tutor answers in Hindi — a photosynthesis explanation in Devanagari with Hindi follow-up suggestions.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../screenshots/09-learning-path.png" alt="Personalized learning path with level and subject preferences, weak topics, recommended topics, a seven-day timetable and completed and pending chapters">
+        <figcaption><b>Figure 5</b> Personalized learning path — preferences, topics to strengthen from quiz accuracy, recommended topics, the weekly timetable (current day marked “Today”) and chapter progress.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>07 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 8 · SCREENSHOTS II ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">6</span> Prototype Screenshots <span style="font-family: var(--body); font-size: 9pt; font-weight: 600; color: var(--muted); margin-left: -1mm">(continued)</span></h2>
+
+  <div class="shot-cols">
+    <div class="shot-col">
+      <figure class="fig">
+        <img src="../screenshots/12-quiz-question.png" alt="Quiz question page with three multiple-choice questions, radio options and a submit button">
+        <figcaption><b>Figure 6</b> AI-based quiz in progress — a three-question “Control Flow” quiz with the progress bar, answer choices and submit action.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../screenshots/13-quiz-results.png" alt="Quiz results page with a 100 percent score ring, topic recommendations and a per-question answer review with explanations">
+        <figcaption><b>Figure 7</b> Quiz result — score ring, topics to improve next with retry links, and a review of every answer with the reason for the correct option.</figcaption>
+      </figure>
+    </div>
+    <div class="shot-col">
+      <figure class="fig">
+        <img src="../screenshots/14-analytics.png" alt="Student progress analytics with quiz score trend, subject-wise performance, weekly study time, strengths, weaknesses and topic-wise accuracy table">
+        <figcaption><b>Figure 8</b> Progress analytics — quiz improvement trend, subject-wise performance, weekly study time, course completion, strengths, weaknesses and topic-wise accuracy.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../screenshots/16-admin-overview.png" alt="Admin dashboard overview with student, course, question and quiz statistics, a course performance chart, recent quiz attempts and a per-course metrics table">
+        <figcaption><b>Figure 9</b> Admin dashboard — platform totals, course-performance chart, recent quiz attempts across students and a per-course metrics table.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>08 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 9 · TESTING + RESULTS ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">7</span> Testing and Validation</h2>
+  <p>The backend suite runs on an in-memory MongoDB, mocks the AI API for live-model tests and re-runs with <code class="inline">npm test</code>; the browser walkthrough runs on the production build with Playwright and headless Chrome.</p>
+  <table class="tbl">
+    <thead><tr><th style="width:19%">Test suite</th><th style="width:51%">What it covers</th><th style="width:14%">Tool</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="k">Backend API tests</td>
+        <td>Registration and login validation, hashing, JWT protection, profile updates; courses, enrollment and lesson completion; dashboard statistics; quiz answer-key secrecy, grading, recommendations and history privacy; learning path and timetable; tutor intents, follow-ups, Hindi/Marathi replies and LLM fallback; admin access and CRUD.</td>
+        <td>node:test + Supertest</td>
+        <td><span class="tag-done">38 / 38 passed</span></td>
+      </tr>
+      <tr>
+        <td class="k">Browser walkthrough</td>
+        <td>New registration, student login, tutor (English follow-up, Hindi), learning path, lesson completion, quiz, analytics, profile, mobile view, logout, forgot-password, admin login and all four admin tabs — screenshots at each step.</td>
+        <td>Playwright + headless Chrome</td>
+        <td><span class="tag-done">21 pages · 0 console errors · 0 overflow</span></td>
+      </tr>
+      <tr>
+        <td class="k">Production build</td>
+        <td>Vite production bundle of the React client, served by Express on a single port together with the API.</td>
+        <td>Vite 5</td>
+        <td><span class="tag-done">Build succeeded</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small muted">Negative cases are covered: wrong passwords, invalid tokens, students calling admin endpoints, unanswered questions, empty messages, unknown topics. Security assertions verify that quiz responses never contain the answer key.</p>
+
+  <h2 class="sec" style="margin-top:4mm"><span class="sec-num">8</span> Results and Discussion</h2>
+  <p>All six objectives were met in a prototype that starts with one command and needs no external database. The delivered build contains:</p>
+  <div class="stats">
+    <div class="stat"><div class="v">6</div><div class="l">courses · 18 chapters · 41 lessons · 54 quiz questions</div></div>
+    <div class="stat"><div class="v">3</div><div class="l">tutor languages (English, Hindi, Marathi) across 12 curated topics</div></div>
+    <div class="stat"><div class="v">30</div><div class="l">REST endpoints in 8 modules over 7 MongoDB collections</div></div>
+    <div class="stat"><div class="v">38</div><div class="l">automated API tests passing, plus a 21-page browser walkthrough</div></div>
+  </div>
+
+  <h3>8.1 What works well</h3>
+  <ul class="tight">
+    <li><strong>Personalization is visible.</strong> Weak topics lead the learning path with revise and retry actions; strengths, weaknesses and the timetable follow the student's data.</li>
+    <li><strong>The tutor behaves like a teacher.</strong> Exercises get a hint before the answer; steps, examples and practice follow explicit requests; follow-ups keep topic and language.</li>
+    <li><strong>Trustworthy data flow.</strong> Quizzes are graded on the server, history is private per student, and dashboard, analytics and admin views read the same records.</li>
+    <li><strong>Clear SDG 4 fit.</strong> Language choice, free browser access, mobile design and teacher content tools map to Targets 4.3, 4.4, 4.5 and 4.c.</li>
+  </ul>
+
+  <h3>8.2 Observations from testing</h3>
+  <p>The walkthrough caught three defects the API tests could not see — an intent-priority bug, the timetable highlighting Monday regardless of the real weekday, and crowded admin chart labels. Each was fixed and re-verified; no console errors or horizontal overflow remained on any of the 21 pages at desktop or mobile width.</p>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>09 / 10</div></div>
+</section>
+
+<!-- ============================ PAGE 10 · LIMITATIONS, FUTURE SCOPE, CONCLUSION, REFERENCES ============================ -->
+<section class="page">
+  <h2 class="sec"><span class="sec-num">9</span> Limitations and Future Scope</h2>
+  <div class="two-col-list">
+    <div>
+      <h3 class="first">9.1 Limitations of the prototype</h3>
+      <ul class="tight small">
+        <li>The forgot-password page is an interface only; no email delivery service is connected.</li>
+        <li>Lessons show a labelled video placeholder instead of recorded video; notes are text-based with light formatting.</li>
+        <li>The built-in demo tutor covers 12 curated topics; open-ended questions in new domains need a configured AI key.</li>
+        <li>Notification preferences (email, in-app, weekly report) are stored on the profile but no mailer or scheduler is wired in.</li>
+        <li>There is no teacher role between student and administrator, and no peer discussion or assignment submissions yet.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="first">9.2 Future scope</h3>
+      <ul class="tight small">
+        <li><strong>Teacher role and assignments:</strong> class groups, homework submission and grading views on top of the existing role and admin patterns.</li>
+        <li><strong>Adaptive quizzes:</strong> spaced repetition and difficulty selection driven by the stored per-topic accuracy.</li>
+        <li><strong>Richer content:</strong> embedded video lessons, PDF study material and image support in notes.</li>
+        <li><strong>Communication:</strong> real email delivery for password reset, reminders and the weekly progress report.</li>
+        <li><strong>Offline / PWA support:</strong> installable app with cached lessons for low-connectivity learners.</li>
+        <li><strong>Deployment:</strong> containerised build with a managed MongoDB Atlas cluster and production JWT secret management.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec" style="margin-top:4mm"><span class="sec-num">10</span> Conclusion</h2>
+  <p>EduSaathi demonstrates that a complete personalized learning experience can be built with a practical MERN architecture and a deliberately simple set of personalization rules. The AI personal tutor, adaptive learning path, course library with notes, server-graded quizzes with explanations, progress analytics and administrator tools work together as one product: a student can move from asking a doubt to practising it, see the result immediately, and get a study plan that targets the weakest topics in the chosen language. The prototype is fully testable through the live link on the cover, ships with demo accounts and seeded content, and is supported by 38 automated API tests and a 21-page browser verification. The next steps — a teacher role, adaptive quizzing, richer media and real notification delivery — extend the same data model without redesigning what is already in place.</p>
+
+  <h2 class="sec" style="margin-top:4mm"><span class="sec-num">11</span> References</h2>
+  <ol class="refs">
+    <li>United Nations, “Sustainable Development Goal 4: Quality Education.” [Online]. Available: https://sdgs.un.org/goals/goal4</li>
+    <li>React, “React Documentation — React 18.” [Online]. Available: https://react.dev</li>
+    <li>OpenJS Foundation, “Node.js Documentation.” [Online]. Available: https://nodejs.org/docs/latest/api/</li>
+    <li>OpenJS Foundation, “Express 4.x API Reference.” [Online]. Available: https://expressjs.com/en/4x/api.html</li>
+    <li>MongoDB, “MongoDB Documentation” and “Mongoose ODM Documentation.” [Online]. Available: https://www.mongodb.com/docs and https://mongoosejs.com/docs/</li>
+    <li>Tailwind Labs, “Tailwind CSS Documentation.” [Online]. Available: https://tailwindcss.com/docs</li>
+    <li>Recharts, “Recharts — A composable charting library built on React components.” [Online]. Available: https://recharts.org</li>
+    <li>OpenAI, “Chat Completions API Reference.” [Online]. Available: https://platform.openai.com/docs/api-reference/chat</li>
+    <li>IETF, “RFC 7519: JSON Web Token (JWT),” May 2015. [Online]. Available: https://datatracker.ietf.org/doc/html/rfc7519</li>
+  </ol>
+
+  <div class="foot"><div class="brand">EduSaathi<span>Project Report · 2026</span></div><div>10 / 10</div></div>
+</section>
+
+</body>
+</html>

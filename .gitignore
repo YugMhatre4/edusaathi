@@ -1,0 +1,9 @@
+node_modules/
+.env
+client/dist/
+server/data/
+*.log
+.DS_Store
+__pycache__/
+EduSaathi-source.zip
+screenshots/smoke-report.json
